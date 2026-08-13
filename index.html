@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Si Kata Sakti - Belajar Bahasa & Sastra Estetik</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.xjs" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-dark: #0d0f17;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --primary-neon: #7928CA;
+            --secondary-neon: #FF0080;
+            --accent-cyan: #00DFD8;
+            --text-light: #F3F4F6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(121, 40, 202, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.25) 0%, transparent 40%);
+        }
+
+        /* Header & Player Lagu */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .music-player {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .music-btn {
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Container & Grid Navigasi */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero p {
+            color: #9CA3AF;
+            font-size: 1.1rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+            border-color: transparent;
+        }
+
+        /* Section Cards */
+        .content-section {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(16px);
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Game & Interaksi Styles */
+        .game-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 1.5rem;
+            border: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .word-bank {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .word-chip {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .word-chip:hover {
+            background: var(--accent-cyan);
+            color: #000;
+        }
+
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-action {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--accent-cyan);
+            color: #000;
+            border: none;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Pemutar Musik Trend -->
+    <header>
+        <div class="logo"><i class="fa-solid fa-wand-magic-sparkles"></i> Si Kata Sakti</div>
+        <div class="music-player">
+            <i class="fa-solid fa-music" style="color: var(--accent-cyan);"></i>
+            <span style="font-size: 0.85rem; color: #D1D5DB;">Lofi Trend Vibes</span>
+            <button class="music-btn" id="playMusicBtn" onclick="toggleMusic()">
+                <i class="fa-solid fa-play" id="musicIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Audio Element (Ganti src dengan tautan lagu hits/lofi sesuai keinginan) -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Kuasai Bahasa & Sastra Dengan Gaya</h1>
+            <p>Eksplorasi estetika puisi, keseruan pantun, dan game interaktif kekinian.</p>
+        </div>
+
+        <!-- Tab Navigasi -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('materi')"><i class="fa-solid fa-book-open"></i> Kelas Sastra</button>
+            <button class="tab-btn" onclick="switchTab('pantun-game')"><i class="fa-solid fa-gamepad"></i> Game Pantun</button>
+            <button class="tab-btn" onclick="switchTab('puisi-game')"><i class="fa-solid fa-pen-nib"></i> Racik Puisi</button>
+            <button class="tab-btn" onclick="switchTab('kuis')"><i class="fa-solid fa-trophy"></i> Kuis Sakti</button>
+        </div>
+
+        <!-- 1. MODUL MATERI -->
+        <div id="materi" class="content-section active">
+            <h2><i class="fa-solid fa-feather"></i> Basic Sastra & Bahasa</h2>
+            <p style="margin-top: 10px; color: #D1D5DB;">Pahami dasar-dasar karya sastra Indonesia secara cepat dan mudah:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border-left: 4px solid var(--secondary-neon);">
+                    <h3>Pantun</h3>
+                    <p style="font-size: 0.9rem; color: #9CA3AF; margin-top: 8px;">Puisi lama yang terikat aturan. Tiap bait terdiri atas 4 baris, bersajak a-b-a-b. Baris 1-2 adalah sampiran, baris 3-4 adalah isi.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border-left: 4px solid var(--accent-cyan);">
+                    <h3>Puisi Modern</h3>
+                    <p style="font-size: 0.9rem; color: #9CA3AF; margin-top: 8px;">Karya sastra yang mengekspresikan emosi dan pemikiran menggunakan pilihan kata (diksi) yang indah, bermakna, dan penuh ungkapan.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border-left: 4px solid var(--primary-neon);">
+                    <h3>Majas (Gaya Bahasa)</h3>
+                    <p style="font-size: 0.9rem; color: #9CA3AF; margin-top: 8px;">Pemanfaatan kekayaan bahasa untuk memperoleh efek tertentu. Contoh: Personifikasi (benda mati seolah hidup).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. GAME PANTUN -->
+        <div id="pantun-game" class="content-section">
+            <h2><i class="fa-solid fa-puzzle-piece"></i> Game: Detektif Rima Pantun</h2>
+            <p style="color: #D1D5DB; margin-top: 5px;">Lengkapi bait pantun berikut agar memiliki rima dan makna yang pas!</p>
+            
+            <div class="game-box">
+                <p style="font-style: italic; color: #F3F4F6;">
+                    "Berjalan-jalan ke kota Blitar,<br>
+                    Jangan lupa membeli sukun.<br>
+                    Jika kamu ingin jadi pintar,<br>
+                    <span id="pantun-slot" style="color: var(--secondary-neon); font-weight: bold; border-bottom: 2px dashed var(--secondary-neon);">[ Pilih Kelanjutan Di Bawah ]</span>"
+                </p>
+            </div>
+
+            <div class="word-bank">
+                <div class="word-chip" onclick="checkPantun(false)">Main game sampai larut malam</div>
+                <div class="word-chip" onclick="checkPantun(true)">Belajarlah dengan rajin dan tekun</div>
+                <div class="word-chip" onclick="checkPantun(false)">Makan nasi dengan sayur kangkung</div>
+            </div>
+            <p id="pantun-feedback" style="margin-top: 15px; font-weight: bold;"></p>
+        </div>
+
+        <!-- 3. GAME RACIK PUISI -->
+        <div id="puisi-game" class="content-section">
+            <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Game: Racik Puisi Estetik</h2>
+            <p style="color: #D1D5DB; margin-top: 5px;">Pilih kata-kata sakti di bawah untuk merangkai bait puisi indahmu sendiri!</p>
+            
+            <div class="game-box">
+                <p style="font-size: 0.85rem; color: var(--accent-cyan);">Tema: Malam & Anugerah</p>
+                <div id="puisi-result" style="font-style: italic; min-height: 50px; margin-top: 10px; font-size: 1.1rem; color: #fff;"></div>
+            </div>
+
+            <div class="word-bank" id="puisi-words">
+                <div class="word-chip" onclick="addPoemWord('Di bawah naungan rembulan, ')">Di bawah naungan rembulan</div>
+                <div class="word-chip" onclick="addPoemWord('Bisikan angin memeluk sunyi, ')">Bisikan angin memeluk sunyi</div>
+                <div class="word-chip" onclick="addPoemWord('Mimpi menari di balik angan, ')">Mimpi menari di balik angan</div>
+                <div class="word-chip" onclick="addPoemWord('Menorehkan kisah yang abadi. ')">Menorehkan kisah yang abadi</div>
+            </div>
+            <button class="btn-action" onclick="resetPoem()">Reset Puisi</button>
+        </div>
+
+        <!-- 4. KUIS SAKTI -->
+        <div id="kuis" class="content-section">
+            <h2><i class="fa-solid fa-trophy"></i> Kuis Kata Sakti</h2>
+            <p style="color: #D1D5DB; margin-bottom: 15px;">Uji pemahaman sastramu!</p>
+            
+            <div id="quiz-container">
+                <p id="quiz-question" style="font-size: 1.1rem; font-weight: 600; margin-bottom: 15px;"></p>
+                <div id="quiz-options"></div>
+            </div>
+            <p id="quiz-score" style="margin-top: 15px; font-weight: bold; color: var(--accent-cyan);"></p>
+        </div>
+    </div>
+
+    <script>
+        // Audio Toggle
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.className = 'fa-solid fa-play';
+            } else {
+                bgMusic.play();
+                musicIcon.className = 'fa-solid fa-pause';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Switch Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Logic Game Pantun
+        function checkPantun(isCorrect) {
+            const feedback = document.getElementById('pantun-feedback');
+            const slot = document.getElementById('pantun-slot');
+            if(isCorrect) {
+                slot.innerText = "Belajarlah dengan rajin dan tekun";
+                slot.style.color = "#00DFD8";
+                feedback.innerText = "✨ Luar biasa! Rima (a-b-a-b) dan maknanya tepat sekali!";
+                feedback.style.color = "#00DFD8";
+            } else {
+                feedback.innerText = "❌ Kurang tepat! Perhatikan rima akhir kata (sukun -> tekun). Coba lagi!";
+                feedback.style.color = "#FF0080";
+            }
+        }
+
+        // Logic Racik Puisi
+        function addPoemWord(phrase) {
+            const result = document.getElementById('puisi-result');
+            result.innerText += phrase;
+        }
+
+        function resetPoem() {
+            document.getElementById('puisi-result').innerText = "";
+        }
+
+        // Logic Kuis Interaktif
+        const quizData = [
+            {
+                q: "Baris pertama dan kedua pada pantun disebut...",
+                options: ["Isi", "Sampiran", "Bait", "Rima"],
+                correct: 1
+            },
+            {
+                q: "Gaya bahasa yang membandingkan benda mati seolah-olah memiliki sifat manusia disebut...",
+                options: ["Hiperbola", "Metapora", "Personifikasi", "Alegori"],
+                correct: 2
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            if(currentQ < quizData.length) {
+                const q = quizData[currentQ];
+                document.getElementById('quiz-question').innerText = (currentQ + 1) + ". " + q.q;
+                const optsContainer = document.getElementById('quiz-options');
+                optsContainer.innerHTML = '';
+                
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option';
+                    btn.innerText = opt;
+                    btn.onclick = () => answerQuiz(idx);
+                    optsContainer.appendChild(btn);
+                });
+            } else {
+                document.getElementById('quiz-container').innerHTML = "<h3>🎉 Kuis Selesai!</h3>";
+                document.getElementById('quiz-score').innerText = `Skor Akhir Kamu: ${score} / ${quizData.length * 50}`;
+            }
+        }
+
+        function answerQuiz(selected) {
+            if(selected === quizData[currentQ].correct) {
+                score += 50;
+            }
+            currentQ++;
+            loadQuiz();
+        }
+
+        // Inisialisasi awal
+        loadQuiz();
+    </script>
+</body>
+</html>
